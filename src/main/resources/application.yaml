@@ -1,0 +1,55 @@
+spring:
+  config:
+    import: optional:file:.env[.properties]
+  application:
+    name: notification-service
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  mail:
+    host: localhost
+    port: 1025
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: false
+  thymeleaf:
+    check-template-location: false
+
+notification:
+  sqs:
+    enabled: ${NOTIFICATION_SQS_ENABLED}
+    queue-url: ${AWS_SQS_QUEUE_URL}
+    region: ${AWS_REGION}
+    access-key: ${AWS_ACCESS_KEY_ID}
+    secret-key: ${AWS_SECRET_ACCESS_KEY}
+    session-token: ${AWS_SESSION_TOKEN:}
+    profile-name: ${AWS_PROFILE:}
+    max-messages: ${SQS_MAX_MESSAGES}
+    wait-time-seconds: ${SQS_WAIT_TIME_SECONDS}
+    visibility-timeout-seconds: ${SQS_VISIBILITY_TIMEOUT_SECONDS}
+    poll-delay-ms: ${SQS_POLL_DELAY_MS}
+  delivery:
+    email:
+      enabled: true
+      from: no-reply@cyphorn.local
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    display-request-duration: true
+    operations-sorter: method
+    tags-sorter: alpha
